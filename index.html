@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Professional portfolio of a Geological Engineering graduate with experience in mining operations, stockpile management, sampling, QA/QC and geological exploration." />
+  <meta name="theme-color" content="#10243a" />
+  <title>Geological Engineer | Professional Portfolio</title>
+  <style>
+    :root {
+      --navy: #10243a;
+      --navy-2: #183650;
+      --blue: #2d6685;
+      --gold: #c99b52;
+      --ink: #1d2935;
+      --muted: #657382;
+      --paper: #f5f7f9;
+      --line: #e2e8ed;
+      --white: #fff;
+      --max: 1120px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0; background: var(--paper); color: var(--ink);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.65;
+    }
+    a { color: inherit; text-decoration: none; }
+    .wrap { width: min(var(--max), calc(100% - 40px)); margin: auto; }
+    header {
+      position: sticky; top: 0; z-index: 10; background: rgba(16,36,58,.96);
+      backdrop-filter: blur(12px); color: white; border-bottom: 1px solid rgba(255,255,255,.1);
+    }
+    nav { min-height: 70px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+    .brand { font-weight: 800; letter-spacing: .08em; font-size: .9rem; }
+    .brand span { color: var(--gold); }
+    .navlinks { display: flex; gap: 24px; font-size: .88rem; color: #d8e1e8; }
+    .navlinks a:hover { color: #fff; }
+    .hero {
+      color: white; background:
+        radial-gradient(circle at 80% 15%, rgba(201,155,82,.18), transparent 28%),
+        linear-gradient(125deg, #10243a 0%, #173b55 100%);
+      padding: 104px 0 96px; overflow: hidden; position: relative;
+    }
+    .hero:after {
+      content: ""; position: absolute; width: 420px; height: 420px; border: 1px solid rgba(255,255,255,.1);
+      border-radius: 50%; right: -130px; bottom: -240px; box-shadow: 0 0 0 38px rgba(255,255,255,.025), 0 0 0 80px rgba(255,255,255,.02);
+    }
+    .eyebrow { color: #e1bd83; text-transform: uppercase; letter-spacing: .19em; font-size: .75rem; font-weight: 750; }
+    h1 { font-size: clamp(2.7rem, 6vw, 5.2rem); line-height: 1.04; letter-spacing: -.045em; margin: 18px 0; max-width: 850px; }
+    .hero p { max-width: 680px; color: #d5e0e8; font-size: 1.12rem; margin: 0 0 30px; }
+    .actions { display: flex; flex-wrap: wrap; gap: 12px; }
+    .btn { display: inline-flex; align-items: center; justify-content: center; padding: 12px 19px; border-radius: 5px; font-weight: 700; font-size: .9rem; border: 1px solid transparent; cursor: pointer; }
+    .btn.primary { background: var(--gold); color: #17283a; }
+    .btn.secondary { color: white; border-color: rgba(255,255,255,.35); }
+    .btn:hover { transform: translateY(-1px); }
+    section { padding: 82px 0; }
+    .section-head { margin-bottom: 34px; max-width: 720px; }
+    .kicker { color: var(--blue); font-size: .73rem; font-weight: 800; text-transform: uppercase; letter-spacing: .17em; }
+    h2 { color: var(--navy); font-size: clamp(1.8rem, 3vw, 2.5rem); letter-spacing: -.035em; line-height: 1.2; margin: 8px 0 12px; }
+    .lead { color: var(--muted); margin: 0; }
+    .about-grid { display: grid; grid-template-columns: 1.3fr .7fr; gap: 50px; align-items: start; }
+    .info-panel { background: white; border: 1px solid var(--line); border-radius: 9px; padding: 24px; }
+    .info-row { display: flex; justify-content: space-between; gap: 20px; padding: 11px 0; border-bottom: 1px solid var(--line); font-size: .91rem; }
+    .info-row:last-child { border: 0; }
+    .info-row span:first-child { color: var(--muted); }
+    .info-row span:last-child { text-align: right; font-weight: 650; }
+    .experience { background: #fff; }
+    .timeline { border-left: 2px solid #d9e2e9; margin-left: 7px; padding-left: 28px; display: grid; gap: 30px; }
+    .job { position: relative; }
+    .job:before { content: ""; position: absolute; width: 12px; height: 12px; background: var(--gold); border: 3px solid white; border-radius: 50%; left: -36px; top: 7px; box-shadow: 0 0 0 1px #d5dfe6; }
+    .job-top { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px 20px; }
+    h3 { margin: 0; color: var(--navy); font-size: 1.15rem; }
+    .date { color: var(--blue); font-size: .84rem; font-weight: 750; }
+    .company { color: var(--muted); font-size: .92rem; margin: 3px 0 10px; }
+    ul { padding-left: 19px; margin: 10px 0 0; }
+    li { margin: 6px 0; color: #465462; }
+    .project-grid, .skill-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
+    .project, .skill-card { background: white; border: 1px solid var(--line); border-radius: 9px; padding: 23px; }
+    .project .number { color: var(--gold); font-weight: 850; letter-spacing: .1em; font-size: .8rem; }
+    .project p, .skill-card p { color: var(--muted); font-size: .92rem; margin-bottom: 0; }
+    .skill-grid { grid-template-columns: repeat(3, 1fr); }
+    .skill-card h3 { font-size: 1rem; }
+    .tags { display: flex; flex-wrap: wrap; gap: 9px; margin-top: 22px; }
+    .tag { background: #eaf0f4; color: #27445a; border-radius: 4px; padding: 7px 10px; font-size: .82rem; font-weight: 650; }
+    .education { background: #fff; }
+    .education-card { border: 1px solid var(--line); border-radius: 9px; padding: 25px; background: var(--paper); }
+    .contact { background: var(--navy); color: white; }
+    .contact h2 { color: white; }
+    .contact .lead { color: #cbd7e0; }
+    .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: center; }
+    .contact-links { display: grid; gap: 12px; }
+    .contact-item { padding: 13px 16px; border: 1px solid rgba(255,255,255,.2); border-radius: 5px; color: #e2eaf0; }
+    .contact-item strong { display: block; color: #e1bd83; font-size: .72rem; text-transform: uppercase; letter-spacing: .12em; }
+    footer { background: #0b1b2b; color: #9eafbd; padding: 22px 0; font-size: .8rem; }
+    footer .wrap { display: flex; justify-content: space-between; gap: 15px; flex-wrap: wrap; }
+    .note { color: var(--muted); font-size: .82rem; margin-top: 18px; }
+    @media (max-width: 760px) {
+      .navlinks { display: none; }
+      .hero { padding: 76px 0 72px; }
+      section { padding: 62px 0; }
+      .about-grid, .contact-grid { grid-template-columns: 1fr; gap: 25px; }
+      .project-grid, .skill-grid { grid-template-columns: 1fr; }
+      .wrap { width: min(var(--max), calc(100% - 32px)); }
+    }
+    @media print {
+      header, .actions, footer { display: none !important; }
+      body { background: white; }
+      .hero, .contact { background: white; color: var(--ink); padding: 35px 0; }
+      .hero p, .contact .lead { color: var(--muted); }
+      .contact h2, h1, h2, h3 { color: var(--navy); }
+      section { padding: 28px 0; break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <nav class="wrap">
+      <a class="brand" href="#home">GEO<span>PORTFOLIO</span></a>
+      <div class="navlinks">
+        <a href="#about">About</a><a href="#experience">Experience</a><a href="#projects">Projects</a>
+        <a href="#skills">Skills</a><a href="#contact">Contact</a>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="wrap">
+        <div class="eyebrow">Geological Engineering · Mining Operations · Exploration</div>
+        <h1>Building better decisions through geology and operational data.</h1>
+        <p>
+          Geological Engineering graduate with practical experience in mining support operations,
+          stockpile management, sampling, sample preparation and geological exploration.
+          Focused on reliable data, operational discipline and continuous professional development.
+        </p>
+        <div class="actions">
+          <a class="btn primary" href="#experience">Explore my experience</a>
+          <a class="btn secondary" href="#contact">Get in touch</a>
+          <button class="btn secondary" onclick="window.print()">Print / Save as PDF</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="about">
+      <div class="wrap">
+        <div class="section-head">
+          <div class="kicker">01 / About</div>
+          <h2>Professional Profile</h2>
+          <p class="lead">A practical, detail-oriented professional at the intersection of geology, mining operations and quality control.</p>
+        </div>
+        <div class="about-grid">
+          <div>
+            <p>
+              I am a Geological Engineering graduate with experience supporting mining and
+              exploration activities. My professional exposure includes stockpile and sampling
+              management, sample preparation, operational coordination, geological data review
+              and quality-focused work practices.
+            </p>
+            <p>
+              My academic work focused on the geology and serpentinization of ultramafic rocks
+              and their relationship to nickel enrichment in laterite profiles on Pakal Island,
+              North Maluku. Through field and laboratory-based methods, I developed an interest
+              in integrating geological observations with analytical data to support sound
+              technical interpretation.
+            </p>
+            <p>
+              I aim to contribute to safe, efficient and data-driven mining and exploration
+              operations while continuing to strengthen my technical and analytical capabilities.
+            </p>
+          </div>
+          <aside class="info-panel">
+            <div class="info-row"><span>Discipline</span><span>Geological Engineering</span></div>
+            <div class="info-row"><span>Industry</span><span>Mining & Exploration</span></div>
+            <div class="info-row"><span>Current focus</span><span>Stockpile & Sampling</span></div>
+            <div class="info-row"><span>Location</span><span>Indonesia</span></div>
+            <div class="info-row"><span>Languages</span><span>Indonesian · English</span></div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section class="experience" id="experience">
+      <div class="wrap">
+        <div class="section-head">
+          <div class="kicker">02 / Career</div>
+          <h2>Professional Experience</h2>
+          <p class="lead">Experience across stockpile and sampling operations and geological sample preparation.</p>
+        </div>
+        <div class="timeline">
+          <article class="job">
+            <div class="job-top">
+              <h3>Foreman – Stockpile Management & Sampling</h3>
+              <span class="date">29 April 2026 – Present</span>
+            </div>
+            <div class="company">SUCOFINDO · Site assignment, North Maluku, Indonesia</div>
+            <ul>
+              <li>Coordinate stockpile management and sampling activities to support ore handling and operational requirements.</li>
+              <li>Monitor stockpile and dome conditions, sampling progress and related operational records.</li>
+              <li>Coordinate with site teams to support work planning, documentation, data consistency and safe execution.</li>
+            </ul>
+          </article>
+          <article class="job">
+            <div class="job-top">
+              <h3>Preparation Foreman</h3>
+              <span class="date">November 2025 – January 2026</span>
+            </div>
+            <div class="company">Rock Center · PT Intam Project · Purwokerto, Central Java, Indonesia</div>
+            <ul>
+              <li>Supported geological sample preparation, including preparation of petrographic thin sections and polished sections.</li>
+              <li>Handled sample preparation activities for geological studies, particularly gold exploration samples.</li>
+              <li>Supported microscopic and analytical evaluation of geological samples.</li>
+            </ul>
+          </article>
+        </div>
+        <p class="note">Role descriptions are written as concise portfolio summaries. Adjust them to match your official job title and verified responsibilities before publishing.</p>
+      </div>
+    </section>
+
+    <section id="projects">
+      <div class="wrap">
+        <div class="section-head">
+          <div class="kicker">03 / Selected Work</div>
+          <h2>Academic & Technical Projects</h2>
+          <p class="lead">Selected geological research and technical areas developed through academic and professional experience.</p>
+        </div>
+        <div class="project-grid">
+          <article class="project">
+            <div class="number">PROJECT 01</div>
+            <h3>Ultramafic Rocks & Nickel Laterite</h3>
+            <p>Study of geology and serpentinization levels in ultramafic rocks and their relationship to nickel enrichment within laterite profiles on Pakal Island, North Maluku.</p>
+          </article>
+          <article class="project">
+            <div class="number">PROJECT 02</div>
+            <h3>Geological Mapping & Exploration</h3>
+            <p>Academic and field exposure to geological mapping, lithological observation, geological interpretation and exploration approaches in challenging geological settings.</p>
+          </article>
+          <article class="project">
+            <div class="number">PROJECT 03</div>
+            <h3>Mineralogical & Geochemical Analysis</h3>
+            <p>Research exposure to petrography, XRD, XRF, geochemistry and mineralogical interpretation to understand rock characteristics and alteration processes.</p>
+          </article>
+          <article class="project">
+            <div class="number">PROJECT 04</div>
+            <h3>Sample Preparation & Quality Awareness</h3>
+            <p>Practical exposure to geological sample preparation and the importance of representative samples, traceable records and quality-focused workflows.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="skills" style="background:#edf2f5">
+      <div class="wrap">
+        <div class="section-head">
+          <div class="kicker">04 / Capabilities</div>
+          <h2>Skills & Technical Knowledge</h2>
+          <p class="lead">A combination of geological fundamentals, mining operations exposure and analytical working skills.</p>
+        </div>
+        <div class="skill-grid">
+          <div class="skill-card"><h3>Geology & Exploration</h3><p>Geological mapping, lithological description, mineralogy, petrography and exploration fundamentals.</p></div>
+          <div class="skill-card"><h3>Mining Operations</h3><p>Stockpile management, ore handling coordination, sampling activities and operational documentation.</p></div>
+          <div class="skill-card"><h3>Quality & Sampling</h3><p>Sample preparation, sampling workflows, QA/QC awareness and data traceability.</p></div>
+          <div class="skill-card"><h3>Laboratory Methods</h3><p>Exposure to XRD, XRF, SEM-EDX and microscopic evaluation of geological materials.</p></div>
+          <div class="skill-card"><h3>Data & Reporting</h3><p>Technical documentation, data review, reporting and spreadsheet-based work.</p></div>
+          <div class="skill-card"><h3>Work Practices</h3><p>Team coordination, attention to detail, safety awareness and continuous learning.</p></div>
+        </div>
+        <div class="tags">
+          <span class="tag">Geological Mapping</span><span class="tag">Nickel Laterite</span><span class="tag">Stockpile Management</span>
+          <span class="tag">Sampling</span><span class="tag">QA/QC Awareness</span><span class="tag">Petrography</span>
+          <span class="tag">XRD</span><span class="tag">XRF</span><span class="tag">SEM-EDX</span><span class="tag">Technical Reporting</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="education" id="education">
+      <div class="wrap">
+        <div class="section-head">
+          <div class="kicker">05 / Education</div>
+          <h2>Education</h2>
+        </div>
+        <div class="education-card">
+          <h3>Bachelor’s Degree in Geological Engineering</h3>
+          <p class="company">University name and graduation year to be added</p>
+          <p><strong>Research title:</strong> “Geology and Serpentinization Level Study of Ultramafic Rocks on Nickel Enrichment in Laterite Profiles on Pakal Island, North Maluku.”</p>
+          <p><strong>Research methods:</strong> Petrography, XRD, XRF, geochemistry, mineralogical analysis, geological mapping and SEM-EDX.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="contact" id="contact">
+      <div class="wrap contact-grid">
+        <div>
+          <div class="kicker">06 / Contact</div>
+          <h2>Let’s connect.</h2>
+          <p class="lead">Open to professional conversations and opportunities in geology, mining, exploration and related technical roles.</p>
+        </div>
+        <div class="contact-links">
+          <div class="contact-item"><strong>Email</strong>your.email@example.com</div>
+          <div class="contact-item"><strong>LinkedIn</strong>linkedin.com/in/your-profile</div>
+          <div class="contact-item"><strong>Phone</strong>+62 xxx-xxxx-xxxx</div>
+          <div class="contact-item"><strong>Based in</strong>Indonesia · Open to site-based opportunities</div>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer><div class="wrap"><span>© <span id="year"></span> Geological Engineering Portfolio</span><span>Built to present professional experience and technical interests.</span></div></footer>
+  <script>document.getElementById("year").textContent = new Date().getFullYear();</script>
+</body>
+</html>
